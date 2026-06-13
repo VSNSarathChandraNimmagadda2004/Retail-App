@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 
 const footerLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/login', label: 'Login' },
-  { to: '/register', label: 'Register' },
+  { to: '/menu', label: 'Customer menu' },
+  { to: '/orders', label: 'Order tracking' },
+  { to: '/admin', label: 'Retailer dashboard' },
 ]
 
 export function Footer() {
@@ -11,11 +11,10 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <div className="footer-brand">Retail Food Ordering System</div>
+          <div className="footer-brand">ABC Food Zone Platform</div>
           <p>
-            A modern frontend foundation for a scalable food ordering platform
-            with customer onboarding, ordering flows, and an enterprise dashboard
-            feel.
+            A real-time retail food ordering interface for customers and retailer admins, covering
+            menu browsing, cart checkout, inventory, offers, payment status, and order alerts.
           </p>
         </div>
 
@@ -32,7 +31,7 @@ export function Footer() {
 
         <div>
           <h2>Built for</h2>
-          <p>Frontend teammate 1: layout, nav, home, login, and registration UI.</p>
+          <p>Customer ordering and retailer operations with role-based navigation.</p>
         </div>
       </div>
     </footer>

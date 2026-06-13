@@ -22,13 +22,13 @@ public class ProductController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('SUPPLIER','ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public Product create(@RequestBody Product p) {
         return service.save(p);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('SUPPLIER','ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public Product update(@PathVariable Long id, @RequestBody Product p) {
         p.setId(id);
         return service.save(p);

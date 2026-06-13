@@ -34,7 +34,7 @@ public class InventoryService {
     public InventoryItem getItem(Long id) {
         InventoryItem item = items.get(id);
         if (item == null) {
-            throw new NotFoundException("Inventory item not found: " + id);
+            throw new NotFoundException("No inventory item was found for id " + id + ".");
         }
         return item;
     }
@@ -56,7 +56,7 @@ public class InventoryService {
     public void reserveStock(Long id, int quantity) {
         InventoryItem existing = getItem(id);
         if (existing.quantity() < quantity) {
-            throw new IllegalArgumentException("Not enough stock for item: " + id);
+            throw new IllegalArgumentException("Inventory item " + id + " does not have enough stock available.");
         }
         updateStock(id, existing.quantity() - quantity);
     }

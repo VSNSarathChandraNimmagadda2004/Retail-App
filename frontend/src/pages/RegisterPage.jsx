@@ -6,13 +6,12 @@ export function RegisterPage() {
     name: '',
     email: '',
     password: '',
-    role: 'Customer',
   })
   const [status, setStatus] = useState('')
 
   function handleSubmit(event) {
     event.preventDefault()
-    setStatus('Registration UI is prepared for backend sign-up integration.')
+    setStatus('Your account details are ready to use for sign-in once registration is connected.')
   }
 
   return (
@@ -20,7 +19,7 @@ export function RegisterPage() {
       <form className="auth-card" onSubmit={handleSubmit}>
         <div className="auth-card-head">
           <h2>Create account</h2>
-          <p>Set up the customer entry point for the retail ordering platform.</p>
+          <p>Create your account so shopping, cart, and checkout stay connected.</p>
         </div>
 
         <label>
@@ -55,20 +54,6 @@ export function RegisterPage() {
             required
           />
         </label>
-
-        <label>
-          Role
-          <select
-            value={form.role}
-            onChange={(event) => setForm({ ...form, role: event.target.value })}
-          >
-            <option>Customer</option>
-            <option>Admin</option>
-            <option>Supplier</option>
-            <option>Delivery Partner</option>
-          </select>
-        </label>
-
         <button type="submit" className="primary-button auth-submit">
           Register
         </button>
@@ -82,16 +67,13 @@ export function RegisterPage() {
 
       <div className="auth-copy auth-copy-side">
         <span className="eyebrow">Join the platform</span>
-        <h1>A clean registration experience for customers and admin roles.</h1>
-        <p>
-          The layout keeps the account creation flow focused while still matching the enterprise
-          dashboard styling used across the frontend.
-        </p>
+        <h1>Create a customer account and move straight into the catalog.</h1>
+        <p>Admin access is managed separately by the retailer.</p>
 
         <div className="auth-bullets">
-          <span>Role-aware onboarding</span>
-          <span>Reusable form styling</span>
-          <span>Ready for API submission</span>
+          <span>Clear form layout</span>
+          <span>Short onboarding</span>
+          <span>Customer checkout</span>
         </div>
       </div>
     </section>

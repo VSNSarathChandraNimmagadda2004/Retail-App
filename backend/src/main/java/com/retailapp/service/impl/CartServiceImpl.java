@@ -16,12 +16,29 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
-    public CartItem add(CartItem item) {
+    public CartItem addForUser(String username, CartItem item) {
+        CartItem existing = repo.findByUsernameAndProductId(username, item.getProductId()).orElse(null);
+        if (existing != null) {
+            existing.setQuantity(existing.getQuantity() + item.getQuantity());
+            return repo.save(existing);
+        }
+
+        item.setUsername(username);
         return repo.save(item);
     }
 
     @Override
-    public List<CartItem> listAll() {
-        return repo.findAll();
+    public List<CartItem> listForUser(String username) {
+        return repo.findByUsernameOrderByIdAsc(username);
+    }
+
+    @Override
+    public void removeForUser(String username, Long id) {
+        repo.deleteByUsernameAndId(username, id);
+    }
+
+    @Override
+    public void clearForUser(String username) {
+        repo.deleteByUsername(username);
     }
 }

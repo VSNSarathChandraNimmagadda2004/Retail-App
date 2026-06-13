@@ -10,6 +10,8 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.springframework.stereotype.Service;
 
+import com.retailapp.common.NotFoundException;
+
 @Service
 public class PaymentService {
 
@@ -33,7 +35,7 @@ public class PaymentService {
     public PaymentResponse verifyPayment(Long paymentId) {
         PaymentRecord record = payments.get(paymentId);
         if (record == null) {
-            throw new IllegalArgumentException("Payment not found: " + paymentId);
+            throw new NotFoundException("No payment was found for id " + paymentId + ".");
         }
         PaymentRecord updated = new PaymentRecord(
                 record.id(),

@@ -43,7 +43,7 @@ public class OfferService {
         return offers.values().stream()
                 .filter(offer -> offer.couponCode().equalsIgnoreCase(couponCode))
                 .findFirst()
-                .orElseThrow(() -> new NotFoundException("Offer not found: " + couponCode));
+                .orElseThrow(() -> new NotFoundException("No offer was found for coupon code '" + couponCode + "'."));
     }
 
     public OfferResult applyCoupon(String couponCode, BigDecimal amount) {

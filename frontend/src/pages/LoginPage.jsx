@@ -1,45 +1,60 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { fetchCurrentUser, saveCredentials, saveSessionProfile } from '../api'
 
 export function LoginPage() {
-  const [form, setForm] = useState({ email: '', password: '' })
+  const [form, setForm] = useState({ username: '', password: '' })
   const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState(false)
+  const navigate = useNavigate()
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    setStatus('Login UI is ready for Spring Boot authentication wiring.')
+    const username = form.username.trim()
+    const password = form.password || ''
+    setBusy(true)
+    setStatus('Signing you in...')
+    try {
+      saveCredentials(username, password)
+      const profile = await fetchCurrentUser()
+      saveSessionProfile(profile)
+      setStatus(`Signed in as ${profile.username}`)
+      navigate(profile.roles?.includes('ROLE_ADMIN') ? '/admin' : '/menu', { replace: true })
+    } catch (e) {
+      setStatus('Sign-in failed: ' + e.message)
+    }
+    setBusy(false)
   }
 
   return (
     <section className="container auth-layout">
       <div className="auth-copy">
         <span className="eyebrow">Welcome back</span>
-        <h1>Login screen built for a smooth customer return journey.</h1>
+        <h1>Sign in to your ABC Food Zone account.</h1>
         <p>
-          Use this screen as the frontend entry point for JWT-based authentication once the
-          backend auth service is connected.
+          Customers go to food ordering. Retail admins go to the inventory, offers, and order
+          operations console.
         </p>
 
         <div className="auth-bullets">
-          <span>Secure sign-in layout</span>
-          <span>Responsive form card</span>
-          <span>Backend-ready API hook point</span>
+          <span>Customer: customer / customerpass</span>
+          <span>Admin: admin / adminpass</span>
         </div>
       </div>
 
       <form className="auth-card" onSubmit={handleSubmit}>
         <div className="auth-card-head">
           <h2>Sign in</h2>
-          <p>Access customer ordering, tracking, and profile views.</p>
+          <p>Use your account credentials to unlock the shopping experience.</p>
         </div>
 
         <label>
-          Email address
+          Username
           <input
-            type="email"
-            value={form.email}
-            onChange={(event) => setForm({ ...form, email: event.target.value })}
-            placeholder="name@example.com"
+            type="text"
+            value={form.username}
+            onChange={(event) => setForm({ ...form, username: event.target.value })}
+            placeholder="customer or admin"
             required
           />
         </label>
@@ -56,14 +71,11 @@ export function LoginPage() {
         </label>
 
         <button type="submit" className="primary-button auth-submit">
-          Login
+          {busy ? 'Signing in...' : 'Sign in'}
         </button>
 
         {status ? <p className="form-status">{status}</p> : null}
-
-        <p className="auth-footnote">
-          New here? <Link to="/register">Create your account</Link>
-        </p>
+        <p className="auth-footnote">Use customer credentials for shopping or admin credentials for retailer pages.</p>
       </form>
     </section>
   )

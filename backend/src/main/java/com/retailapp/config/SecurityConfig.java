@@ -23,19 +23,19 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService users(PasswordEncoder encoder) {
+        UserDetails customer = User.builder()
+                .username("customer")
+                .password(encoder.encode("customerpass"))
+                .roles("CUSTOMER")
+                .build();
+
         UserDetails admin = User.builder()
                 .username("admin")
                 .password(encoder.encode("adminpass"))
                 .roles("ADMIN")
                 .build();
 
-        UserDetails supplier = User.builder()
-                .username("supplier")
-                .password(encoder.encode("supplierpass"))
-                .roles("SUPPLIER")
-                .build();
-
-        return new InMemoryUserDetailsManager(admin, supplier);
+        return new InMemoryUserDetailsManager(customer, admin);
     }
 
     @Bean

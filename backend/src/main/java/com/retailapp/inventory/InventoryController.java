@@ -4,6 +4,7 @@ import java.util.List;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -35,11 +36,13 @@ public class InventoryController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('ADMIN')")
     public InventoryItem addItem(@Valid @RequestBody InventoryRequest request) {
         return inventoryService.addItem(request);
     }
 
     @PutMapping("/{id}/stock")
+    @PreAuthorize("hasRole('ADMIN')")
     public InventoryItem updateStock(@PathVariable Long id, @Valid @RequestBody StockUpdateRequest request) {
         return inventoryService.updateStock(id, request.quantity());
     }
